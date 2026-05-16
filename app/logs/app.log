@@ -1,0 +1,30 @@
+2026-05-09 16:41:16 | INFO | main | Creating new post with title: test
+2026-05-09 16:42:20 | INFO | main | Creating new post with title: test
+2026-05-09 16:44:53 | INFO | main | Creating new post with title: test
+2026-05-09 16:45:12 | INFO | main | Creating new post with title: test
+2026-05-09 16:45:36 | INFO | main | Creating new post with title: test
+2026-05-09 16:46:37 | INFO | main | Creating new post with title: test
+2026-05-09 16:53:11 | INFO | main | Creating new post with title: test
+2026-05-09 16:55:07 | INFO | main | Creating new post with title: test
+2026-05-09 16:55:23 | INFO | main | Creating new post with title: test
+2026-05-09 16:58:27 | INFO | main | Creating new post with title: test
+2026-05-09 17:00:33 | INFO | main | Creating new post with title: test
+2026-05-09 17:06:22 | INFO | main | Creating new post with title: test
+2026-05-09 19:17:50 | INFO | app.main | Patching post 1 with data: {'rating': 20}
+2026-05-09 19:18:47 | INFO | app.main | Patching post 2 with data: {'rating': 20}
+2026-05-09 19:19:39 | INFO | app.main | Patching post 2 with data: {'rating': 20}
+2026-05-10 14:21:22 | INFO | app.main | Creating new post with title: test
+2026-05-10 14:22:52 | INFO | app.main | Creating new post with title: test
+2026-05-10 14:25:37 | INFO | app.main | Creating new post with title: test
+2026-05-10 14:26:32 | INFO | app.main | Creating new post with title: test
+2026-05-10 14:46:12 | INFO | app.main | Patching post 2 with data: {'rating': 100}
+2026-05-16 04:19:27 | INFO | app.main | Root endpoint called
+2026-05-16 04:19:47 | INFO | app.main | Creating new post with title: test
+2026-05-16 04:19:57 | INFO | app.main | Creating new post with title: test
+2026-05-16 04:23:27 | INFO | app.main | Creating new post with title: test
+2026-05-16 04:27:51 | INFO | app.main | Creating new post with title: test
+2026-05-16 04:29:44 | INFO | app.main | Creating new post with title: test
+2026-05-16 04:33:37 | INFO | app.main | Creating new post with title: test
+2026-05-16 04:34:10 | INFO | app.main | Creating new post with title: test
+2026-05-16 04:36:16 | INFO | app.main | Creating new post with title: test
+2026-05-16 04:43:21 | INFO | app.main | Patching post 2 with data: {'rating': 100}
