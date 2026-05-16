@@ -2,6 +2,28 @@ from pydantic import BaseModel, Field, EmailStr, condecimal, Field, ConfigDict
 from typing import Optional
 from datetime import datetime
 
+
+class UserBase(BaseModel):
+    email: EmailStr
+
+    password: str = Field(
+        ...,
+        min_length=8,
+        max_length=72
+    )
+
+
+class UserCreate(UserBase):
+    pass
+
+class UserOut(BaseModel):
+    id: int
+    email: str
+    model_config = ConfigDict(from_attributes=True)
+
+
+
+
 class PostBase(BaseModel):
     title: str = Field(
         title="Title of the post that you create"
@@ -14,7 +36,7 @@ class PostBase(BaseModel):
 
 
 class PostCreate(PostBase):
-    model_config = ConfigDict(from_attributes=True)
+    pass
     
 class Post(BaseModel):
     id: int
@@ -23,6 +45,8 @@ class Post(BaseModel):
     rating: int
     published: bool
     created_at: datetime
+    owner_id: int
+    owner: UserOut
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -34,3 +58,20 @@ class PostPatch(BaseModel):
     rating: Optional[int] = None
 
 
+
+
+
+
+class UserLogin(BaseModel):
+    email: str
+    password: str
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+    model_config = ConfigDict(from_attributes=True)
+
+class TokenData(BaseModel):
+    id: Optional[str] = None
+    model_config = ConfigDict(from_attributes=True)
