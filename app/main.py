@@ -7,7 +7,7 @@ from .database import engine
 models.Base.metadata.create_all(bind=engine)
 logger = get_logger(__name__)
 
-from .routers import post, user, auth
+from .routers import post, user, auth, vote
 
 app = FastAPI(
     description="FastAPI course for building user interaction site",
@@ -19,6 +19,8 @@ app = FastAPI(
 app.include_router(post.router)
 
 app.include_router(user.router)
+
+app.include_router(vote.router)
 
 app.include_router(auth.router)
 @app.get('/')

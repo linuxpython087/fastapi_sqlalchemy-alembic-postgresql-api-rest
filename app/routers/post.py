@@ -4,7 +4,7 @@ from app.core.logging_config import get_logger
 from typing import Optional, List
 from .. import models, schemas,  oauth2
 from ..database import  get_db
-from sqlalchemy import or_
+from sqlalchemy import or_, func
 
 logger = get_logger(__name__)
 
@@ -19,7 +19,7 @@ router = APIRouter(
 @router.get(
     '/',
     status_code=status.HTTP_200_OK,
-    response_model=List[schemas.Post]
+    response_model=List[schemas.PostWithVotes]
 )
 def get_posts(
     db: Session = Depends(get_db),
@@ -28,7 +28,10 @@ def get_posts(
     search: Optional[str] = ""
 ):
 
-    query = db.query(models.Post)
+    query = db.query(models.Post, func.count(models.Vote.post_id).label("votes")).join(
+        models.Vote,
+        models.Vote.post_id == models.Post.id, isouter=True
+    ).group_by(models.Post.id)
 
     if search:
         query = query.filter(
@@ -38,15 +41,18 @@ def get_posts(
             )
         )
 
-    posts = (
-        query
-        .offset(skip)
-        .limit(limit)
-        .all()
-    )
+    results = query.offset(skip).limit(limit).all()
 
-    return posts
 
+    formatted = [
+        {
+            "post": post,
+            "votes": votes
+        }
+        for post, votes in results
+    ]
+
+    return formatted
 
 @router.post('/', status_code=status.HTTP_201_CREATED, response_model=schemas.Post)
 def create_posts(post: schemas.PostCreate, db: Session = Depends(get_db), current_user = Depends(oauth2.get_current_user)):
@@ -70,13 +76,16 @@ def create_posts(post: schemas.PostCreate, db: Session = Depends(get_db), curren
     return new_post
 
 
-@router.get('/me', status_code=status.HTTP_200_OK, response_model=List[schemas.Post])
+@router.get('/me', status_code=status.HTTP_200_OK, response_model=List[schemas.PostWithVotes])
 def get_posts_for_user(db: Session = Depends(get_db), current_user = Depends(oauth2.get_current_user),
                        limit: int = 10,
     skip: int = 0,
     search: Optional[str] = ""
     ):
-    query = db.query(models.Post).filter(models.Post.owner_id == current_user.id)
+    query = db.query(models.Post, func.count(models.Vote.post_id).label("votes")).join(
+        models.Vote,
+        models.Vote.post_id == models.Post.id, isouter=True
+    ).group_by(models.Post.id).filter(models.Post.owner_id == current_user.id)
     if search:
         query = query.filter(
             or_(
@@ -88,18 +97,51 @@ def get_posts_for_user(db: Session = Depends(get_db), current_user = Depends(oau
     query = query.order_by(models.Post.created_at.desc())
     
     posts = query.offset(skip).limit(limit).all()
-    return posts
+    formated = [
+        {
+            "post": post,
+            "votes": vote
+        } for post, vote in posts
 
-@router.get('/{id}', response_model=schemas.Post, status_code=status.HTTP_200_OK)
-def get_posts(id:int, db: Session = Depends(get_db), current_user = Depends(oauth2.get_current_user)):
-    post = db.query(models.Post).filter(models.Post.id == id).first()
-    # post = find_post(id)
-    if not post:
+    ]
+    return formated
+
+@router.get(
+    '/{id}',
+    response_model=schemas.PostWithVotes,
+    status_code=status.HTTP_200_OK
+)
+def get_post(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user = Depends(oauth2.get_current_user)
+):
+
+    result = db.query(
+        models.Post,
+        func.count(models.Vote.post_id).label("votes")
+    ).join(
+        models.Vote,
+        models.Vote.post_id == models.Post.id,
+        isouter=True
+    ).filter(
+        models.Post.id == id
+    ).group_by(models.Post.id).first()
+
+    if not result:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail=f"Post witk id: {id} not found"
-
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Post with id {id} not found"
         )
-    return post
+
+    post, votes = result
+
+    return {
+        "post": post,
+        "votes": votes
+    }
+
+
 
 
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)

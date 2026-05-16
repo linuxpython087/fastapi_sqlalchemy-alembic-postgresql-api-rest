@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, EmailStr, condecimal, Field, ConfigDict
 from typing import Optional
 from datetime import datetime
-
+from pydantic.types import conint
 
 class UserBase(BaseModel):
     email: EmailStr
@@ -75,3 +75,16 @@ class Token(BaseModel):
 class TokenData(BaseModel):
     id: Optional[str] = None
     model_config = ConfigDict(from_attributes=True)
+
+
+
+
+class Vote(BaseModel):
+    post_id: int
+    dir: conint(le=1)
+    model_config = ConfigDict(from_attributes=True)
+
+
+class PostWithVotes(BaseModel):
+    post: Post
+    votes: int

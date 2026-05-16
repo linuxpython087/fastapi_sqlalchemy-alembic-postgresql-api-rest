@@ -58,3 +58,4 @@
 2026-05-16 13:56:55 | INFO | app.routers.user | Creating new user  with email: tcxh@gmail.coml
 2026-05-16 14:08:02 | INFO | app.routers.post | Creating new post with title: test
 2026-05-16 14:14:23 | INFO | app.routers.post | Creating new post with title: test tchalim
+2026-05-16 16:18:56 | INFO | app.routers.post | Patching post 3 with data: {'rating': 100}
